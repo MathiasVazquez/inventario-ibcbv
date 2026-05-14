@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Ofrenda</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">
+                <h1>📋 Gestión de Ofrendas</h1>
+                <span class="subtitle">Registro de Donaciones</span>
+            </div>
+            <span class="user-info">👤 {{ current_user.username }}</span>
+        </div>
+        <h2>Registrar Nueva Ofrenda</h2>
+        <form action="/registro_ofrenda" method="POST">
+            <div class="form-group">
+                <label for="monto">💰 Monto (S/.)</label>
+                <!-- cambiar a texto para poder mostrar separadores -->
+                <input type="text" id="monto" name="monto" placeholder="0.00" required>
+            </div>
+            <button type="submit">Guardar Ofrenda</button>
+        </form>
+        <div class="nav-links">
+            <a href="/ver_ofrendas">📋 Ver Registro</a>
+            <a href="/historial">📜 Ver Historial</a>
+            <a href="/logout" class="logout-btn">🚪 Cerrar Sesión</a>
+        </div>
+    </div>
+
+    <!-- script para formatear el monto con separador de miles -->
+    <script>
+        function formatNumberInput(input) {
+            let value = input.value;
+            // quitar caracteres no numéricos excepto coma (decimal) y dígitos
+            value = value.replace(/[^0-9,]/g, '');
+            // separar parte entera y decimal por coma
+            let parts = value.split(',');
+            let integer = parts[0] || '';
+            let decimal = parts[1] || '';
+            // formatear miles en la parte entera
+            integer = integer.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            if (decimal.length > 0) {
+                decimal = ',' + decimal.slice(0, 2);
+            }
+            input.value = integer + (decimal ? decimal : '');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const montoInput = document.getElementById('monto');
+            montoInput.addEventListener('input', function() {
+                formatNumberInput(this);
+            });
+
+            // al enviar el formulario convertimos el valor a notación estándar
+            document.querySelector('form').addEventListener('submit', function(e) {
+                let v = montoInput.value;
+                v = v.replace(/\./g, '').replace(',', '.');
+                montoInput.value = v;
+            });
+        });
+    </script>
+</body>
+</html>

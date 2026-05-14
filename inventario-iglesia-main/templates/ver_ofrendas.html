@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofrendas Registradas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">
+                <h1>📖 Gestión de Ofrendas</h1>
+                <span class="subtitle">Registro Completo</span>
+            </div>
+            <span class="user-info">👤 {{ current_user.username }}</span>
+        </div>
+
+        <h2>📋 Ofrendas Registradas</h2>
+
+        <table class="responsive-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th class="col-monto" title="Monto">
+                        <span class="th-icon" aria-hidden="true">💰</span>
+                        <span class="th-text">Monto</span>
+                    </th>
+                    <th class="col-fecha" title="Fecha">
+                        <span class="th-icon" aria-hidden="true">📅</span>
+                        <span class="th-text">Fecha</span>
+                    </th>
+                    <th class="col-usuario" title="Usuario">
+                        <span class="th-icon" aria-hidden="true">👤</span>
+                        <span class="th-text">Usuario</span>
+                    </th>
+                    <th class="col-acciones" title="Acciones">
+                        <span class="th-icon" aria-hidden="true">⚙️</span>
+                        <span class="th-text">Acciones</span>
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if ofrendas %}
+                    {% for ofrenda in ofrendas %}
+                        <tr>
+                            <td data-label="ID">{{ ofrenda['id'] }}</td>
+                            <td class="col-monto" data-label="💰">
+                                <span class="cell-value">
+                                    S/. {{ ofrenda['monto']|format_currency }}
+                                </span>
+                            </td>
+
+                            <td class="col-fecha" data-label="📅">
+                                <span class="cell-value">
+                                    {{ ofrenda['fecha'] }}
+                                </span>
+                            </td>
+
+                            <td class="col-usuario" data-label="👤">
+                                <span class="cell-value">
+                                    {{ ofrenda['username'] }}
+                                </span>
+                            </td>
+
+                            <td class="col-acciones" data-label="⚙️">
+                                <div class="action-cell">
+                                    <a href="/eliminar_ofrenda/{{ ofrenda['id'] }}"
+                                       class="btn-eliminar action-link"
+                                       onclick="return confirm('¿Deseas eliminar esta ofrenda?')">
+                                       Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #999; padding: 30px;">
+                            No hay ofrendas registradas
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <div class="nav-links">
+            <a href="/registro_ofrenda">➕ Registrar Ofrenda</a>
+            <a href="/historial">📜 Ver Historial</a>
+            <a href="/logout" class="logout-btn">🚪 Cerrar sesión</a>
+        </div>
+    </div>
+</body>
+</html>

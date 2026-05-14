@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Eliminación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-title">
+                <h1>📋 Gestión de Ofrendas</h1>
+                <span class="subtitle">Confirmar Eliminación</span>
+            </div>
+            <span class="user-info">👤 {{ current_user.username }}</span>
+        </div>
+
+        {% if error %}
+            <div class="alert">
+                ⚠️ {{ error }}
+            </div>
+        {% endif %}
+
+        <div class="warning-box">
+            🔴 ADVERTENCIA: Está a punto de eliminar un registro de ofrenda
+        </div>
+
+        <div class="info-section">
+            <h3>Detalles de la Ofrenda a Eliminar</h3>
+            <div class="info-row">
+                <span class="info-label">Monto:</span>
+                <span class="info-value">S/. {{ "%.2f"|format(monto) }}</span>
+            </div>
+            <div class="info-row">
+                <span class="info-label">Fecha:</span>
+                <span class="info-value">{{ fecha }}</span>
+            </div>
+        </div>
+
+        <form action="/confirmar_eliminacion/{{ ofrenda_id }}" method="POST">
+            <div class="form-group">
+                <label for="codigo">🔐 Código de Seguridad</label>
+                <p style="color: #666; font-size: 13px; margin: 8px 0 12px 0;">
+                    Para confirmar la eliminación, ingresa el código: <strong style="color: #e74c3c; font-size: 16px;">1234</strong>
+                </p>
+                <input type="text" name="codigo" placeholder="Ingresa el código" required autofocus>
+            </div>
+            <button type="submit" style="background-color: #e74c3c;">🗑️ Eliminar Ofrenda</button>
+        </form>
+
+        <div class="nav-links">
+            <a href="/ver_ofrendas" class="cancel-btn">❌ Cancelar</a>
+        </div>
+    </div>
+</body>
+</html>
