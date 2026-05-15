@@ -4,6 +4,11 @@ from flask_login import LoginManager, login_user, login_required, logout_user, c
 from datetime import datetime
 import os
 import sqlite3
+<<<<<<< HEAD
+import psycopg2
+from psycopg2.extras import RealDictCursor
+=======
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, 'iglesia_inventario.db')
@@ -27,6 +32,8 @@ class User(UserMixin):
         self.password = password
 
 
+<<<<<<< HEAD
+=======
 # ===================== HISTORIAL =====================
 def insertar_historial(usuario, accion, tabla, registro_id, valor_anterior, valor_nuevo):
     conn = get_db_connection()
@@ -47,6 +54,7 @@ def insertar_historial(usuario, accion, tabla, registro_id, valor_anterior, valo
 
 
 # ===================== DB CONN =====================
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
 def is_postgres():
     return os.getenv("DATABASE_URL") is not None
 
@@ -55,8 +63,11 @@ def get_db_connection():
     database_url = os.getenv("DATABASE_URL")
 
     if database_url:
+<<<<<<< HEAD
+=======
         import psycopg2
         from psycopg2.extras import RealDictCursor
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
         conn = psycopg2.connect(database_url, cursor_factory=RealDictCursor)
         return conn
     else:
@@ -84,7 +95,10 @@ def load_user(user_id):
     return None
 
 
+<<<<<<< HEAD
+=======
 # ===================== RUTAS =====================
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
 @app.route('/')
 def index():
     return redirect('/login')
@@ -139,6 +153,10 @@ def registro_ofrenda():
             (monto, fecha, current_user.id)
         )
         conn.commit()
+<<<<<<< HEAD
+        conn.close()
+
+=======
         id_nuevo = cursor.lastrowid
         conn.close()
 
@@ -146,6 +164,7 @@ def registro_ofrenda():
         valor_nuevo = {'monto': monto, 'fecha': fecha, 'usuario_id': current_user.id}
         insertar_historial(current_user.username, 'INSERT', 'Ofrendas', id_nuevo, None, valor_nuevo)
 
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
         return redirect('/registro_ofrenda')
 
     return render_template('registro_ofrenda.html')
@@ -220,17 +239,25 @@ def confirmar_eliminacion(ofrenda_id):
             error="Código incorrecto. Intenta nuevamente."
         )
 
+<<<<<<< HEAD
+    cursor.execute(
+        f"SELECT usuario_id FROM Ofrendas WHERE id = {p}",
+=======
     # Obtener valores antes de eliminar
     cursor.execute(
         f"SELECT monto, fecha, usuario_id FROM Ofrendas WHERE id = {p}",
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
         (ofrenda_id,)
     )
     ofrenda = cursor.fetchone()
 
     if ofrenda and ofrenda['usuario_id'] == current_user.id:
+<<<<<<< HEAD
+=======
         valor_anterior = {'monto': ofrenda['monto'], 'fecha': ofrenda['fecha'], 'usuario_id': ofrenda['usuario_id']}
         insertar_historial(current_user.username, 'DELETE', 'Ofrendas', ofrenda_id, valor_anterior, None)
 
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
         cursor.execute(
             f"DELETE FROM Ofrendas WHERE id = {p}",
             (ofrenda_id,)
@@ -253,6 +280,8 @@ def format_currency(value):
     return formatted
 
 
+<<<<<<< HEAD
+=======
 @app.route('/historial')
 @login_required
 def ver_historial():
@@ -264,6 +293,7 @@ def ver_historial():
     return render_template('ver_historial.html', logs=logs)
 
 
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
 @app.route('/logout')
 @login_required
 def logout():

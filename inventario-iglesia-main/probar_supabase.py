@@ -1,11 +1,31 @@
+# probar_supabase.py
 import os
+from dotenv import load_dotenv
 import psycopg2
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+# Cargar variables de .env automáticamente
+load_dotenv()
 
-print("Intentando conectar...")
+# Tomar la URL correcta de Supabase desde tu .env
+DATABASE_URL = os.environ.get("DATABASE_URL")
 
-conn = psycopg2.connect(DATABASE_URL)
-print("Conexion exitosa")
+if not DATABASE_URL:
+    raise RuntimeError("La variable de entorno DATABASE_URL no está definida.")
 
-conn.close()
+try:
+    conn = psycopg2.connect(DATABASE_URL)
+    cur = conn.cursor()
+    # Ejemplo: listar todas las ofrendas
+    cur.execute("SELECT * FROM ofrendas;")
+    rows = cur.fetchall()
+
+    print("Datos de la tabla ofrendas:")
+    for row in rows:
+        print(row)
+
+    cur.close()
+    conn.close()
+
+except Exception as e:
+    print("Error conectando a la base de datos:", e)
+

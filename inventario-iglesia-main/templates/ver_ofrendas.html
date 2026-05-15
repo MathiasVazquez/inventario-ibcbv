@@ -20,6 +20,27 @@
 
         <table class="responsive-table">
             <thead>
+<<<<<<< HEAD
+  <tr>
+    <th class="col-monto" title="Monto">
+      <span class="th-icon" aria-hidden="true">💰</span>
+      <span class="th-text">Monto</span>
+    </th>
+    <th class="col-fecha" title="Fecha">
+      <span class="th-icon" aria-hidden="true">📅</span>
+      <span class="th-text">Fecha</span>
+    </th>
+    <th class="col-usuario" title="Usuario">
+      <span class="th-icon" aria-hidden="true">👤</span>
+      <span class="th-text">Usuario</span>
+    </th>
+    <th class="col-acciones" title="Acciones">
+      <span class="th-icon" aria-hidden="true">⚙️</span>
+      <span class="th-text">Acciones</span>
+    </th>
+  </tr>
+</thead>
+=======
                 <tr>
                     <th>ID</th>
                     <th class="col-monto" title="Monto">
@@ -40,12 +61,16 @@
                     </th>
                 </tr>
             </thead>
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
 
             <tbody>
                 {% if ofrendas %}
                     {% for ofrenda in ofrendas %}
                         <tr>
+<<<<<<< HEAD
+=======
                             <td data-label="ID">{{ ofrenda['id'] }}</td>
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
                             <td class="col-monto" data-label="💰">
                                 <span class="cell-value">
                                     S/. {{ ofrenda['monto']|format_currency }}
@@ -77,7 +102,11 @@
                     {% endfor %}
                 {% else %}
                     <tr>
+<<<<<<< HEAD
+                        <td colspan="4" style="text-align: center; color: #999; padding: 30px;">
+=======
                         <td colspan="5" style="text-align: center; color: #999; padding: 30px;">
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
                             No hay ofrendas registradas
                         </td>
                     </tr>
@@ -87,7 +116,10 @@
 
         <div class="nav-links">
             <a href="/registro_ofrenda">➕ Registrar Ofrenda</a>
+<<<<<<< HEAD
+=======
             <a href="/historial">📜 Ver Historial</a>
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
             <a href="/logout" class="logout-btn">🚪 Cerrar sesión</a>
         </div>
     </div>

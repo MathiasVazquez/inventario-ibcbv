@@ -1,3 +1,41 @@
+<<<<<<< HEAD
+import sqlite3
+from flask_bcrypt import Bcrypt
+
+# Crear la base de datos de usuarios y ofrendas
+conn = sqlite3.connect('iglesia_inventario.db')
+cursor = conn.cursor()
+
+# Crear la tabla de usuarios
+cursor.execute('''CREATE TABLE IF NOT EXISTS Users (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    username TEXT UNIQUE,
+                    password TEXT
+                 )''')
+
+# Crear la tabla de ofrendas
+cursor.execute('''CREATE TABLE IF NOT EXISTS Ofrendas (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    monto REAL,
+                    fecha TEXT,
+                    usuario_id INTEGER,
+                    FOREIGN KEY(usuario_id) REFERENCES Users(id)
+                 )''')
+
+# Insertar un usuario de ejemplo (asegúrate de cifrar la contraseña)
+bcrypt = Bcrypt()
+
+# Cifra la contraseña
+password_hash = bcrypt.generate_password_hash("admin123").decode('utf-8')
+
+# Insertar usuario (solo un ejemplo)
+cursor.execute("INSERT INTO Users (username, password) VALUES (?, ?)", ("admin", password_hash))
+
+conn.commit()
+conn.close()
+
+print("Base de datos creada y usuario de ejemplo insertado.")
+=======
 import os
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -72,3 +110,4 @@ cursor.close()
 conn.close()
 
 print("Tablas creadas y usuario de ejemplo insertado ✅")
+>>>>>>> 2fddc01 (Proyecto Flask + Supabase listo para deploy en Vercel)
